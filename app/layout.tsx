@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTopButton from "./components/ScrollToTopButton";
 import ScrollReveal from "./components/ScrollReveal";
+import LogoLoader from "./components/LogoLoader";
 import { christmasScript } from "./christmas";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
@@ -27,6 +28,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: christmasScript }} />
       </head>
       <body className={`${sans.variable} font-sans min-h-screen bg-white text-ink flex flex-col overflow-x-hidden`}>
+        <LogoLoader />
         <Navbar />
         <main className="flex-grow pt-[4.75rem]">{children}</main>
         <Footer />

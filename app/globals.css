@@ -171,6 +171,66 @@
   transform: none;
 }
 
+/* Logo intro on page load (LogoLoader.tsx) */
+.logo-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  animation: loader-out 0.5s cubic-bezier(0.7, 0, 0.3, 1) 1.4s forwards;
+}
+
+.logo-loader-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 176px;
+  height: 176px;
+  animation: loader-zoom 0.5s ease-in 1.4s forwards;
+}
+
+.logo-loader-mark img {
+  width: 128px;
+  height: 128px;
+  object-fit: contain;
+  animation: loader-logo 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.logo-loader-mark svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.logo-loader-mark circle {
+  stroke: theme('colors.brand.500');
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: loader-ring 1.2s ease-in-out 0.1s both;
+}
+
+@keyframes loader-logo {
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes loader-ring {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  10% { opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes loader-zoom {
+  to { transform: scale(1.25); }
+}
+
+@keyframes loader-out {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
 /* Christmas season */
 :root:not([data-season='christmas']) :is(.christmas-only, .snow, .fairy-lights),
 :root[data-season='christmas'] .christmas-hide {
@@ -253,7 +313,8 @@
     transition-duration: 0.01ms !important;
   }
 
-  .snow {
+  .snow,
+  .logo-loader {
     display: none;
   }
 
