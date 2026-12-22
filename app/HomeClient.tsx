@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Carousel from './components/Carousel';
 import Typewriter from './components/Typewriter';
+import ChristmasServices from './components/ChristmasServices';
 import HomeBento from './components/HomeBento';
 import CoreValues from './components/CoreValues';
 import OurMinistries from './components/OurMinistries';
@@ -13,8 +14,9 @@ import WorshipOnline from './components/WorshipOnline';
 import ReadMore from './components/ReadMore';
 import Location from './components/Location';
 import { ArrowIcon } from './components/ui';
+import type { ChurchEvent } from './events/calendar';
 
-export default function HomeClient() {
+export default function HomeClient({ christmasServices }: { christmasServices: ChurchEvent[] }) {
 
   const churchIntro =
     'At Winners Baptist Church, we believe in God and are geared towards raising a godly generation, we are one body in Christ, relating in brotherly love and living as Christ has taught us to.We are in Christ therefore have become new creatures. A body devoted to the work of God, doing his will and walking in line with his commandments. A bible believing church committed to populate the kingdom of God. Here at Miracle Square, we hold discipleship classes to aid spiritual growth, organize the life of every christian and make us better versions of ourselves. We are grateful for the love God has showed upon us and we believe in the name of Jesus.';
@@ -30,6 +32,8 @@ export default function HomeClient() {
   return (
     <div className="overflow-x-hidden">
       <Carousel />
+
+      <ChristmasServices services={christmasServices} />
 
       <HomeBento />
 

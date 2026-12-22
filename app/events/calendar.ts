@@ -42,6 +42,12 @@ const M = 'Morning';
 const E = 'Evening';
 const COMBINED = 'Combined service';
 
+// One flyer covers every Christmas and New Year service; events carrying it are the ones featured on the home page
+export const FESTIVE_FLYER = {
+  src: '/events/festive-season-2026.jpg',
+  alt: 'Join us this festive season flyer: Christmas Eve 24 December 5:30 PM, Christmas Service 25 December 9 AM, Sunday Service 27 December 8 AM, Cross-Over Service 31 December 9 PM, New Year Thanksgiving Service 3 January 8 AM',
+};
+
 export const calendar: CalendarMonth[] = [
   {
     month: 0,
@@ -276,11 +282,12 @@ export const calendar: CalendarMonth[] = [
       { title: 'Christmas Carol', start: '2026-12-13', time: M },
       { title: 'Gideonite Assembly', start: '2026-12-13', time: M, detail: 'At FBC Somolu' },
       { title: 'Caring Sunday for Widows & Widowers', start: '2026-12-20', time: M },
-      { title: 'Celebrating Jesus', start: '2026-12-24', time: '5:30 PM' },
-      { title: 'Christmas Service', start: '2026-12-25', time: '9:00 AM' },
+      { title: 'Christmas Eve: Celebrating Jesus', start: '2026-12-24', time: '5:30 PM', image: FESTIVE_FLYER },
+      { title: 'Christmas Service', start: '2026-12-25', time: '9:00 AM', image: FESTIVE_FLYER },
       { title: "Singles' Love Feast", start: '2026-12-26', time: E },
-      { title: 'Crossover Night Special', start: '2026-12-31', end: '2027-01-01', detail: 'Expectations (Luke 12:40; Romans 8:19; 2 Cor. 8:6-7)' },
-      { title: 'New Year Worship & Thanksgiving', start: '2027-01-03', time: `${COMBINED} · ${M}` },
+      { title: 'Sunday Service', start: '2026-12-27', time: '8:00 AM', image: FESTIVE_FLYER },
+      { title: 'Cross-Over Service', start: '2026-12-31', end: '2027-01-01', time: '9:00 PM', image: FESTIVE_FLYER, detail: 'Expectations (Luke 12:40; Romans 8:19; 2 Cor. 8:6-7)' },
+      { title: 'New Year Worship & Thanksgiving', start: '2027-01-03', time: `${COMBINED} · 8:00 AM`, image: FESTIVE_FLYER },
     ],
   },
 ];

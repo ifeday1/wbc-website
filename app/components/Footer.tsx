@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import Snow from './Snow';
 
 const footerLinks = [
   {
@@ -43,12 +44,15 @@ const Footer = () => {
     <footer className="px-3 pb-3 pt-16 md:px-4 md:pb-4 md:pt-24">
       <div className="relative overflow-hidden rounded-4xl bg-ink text-white">
         <div className="pointer-events-none absolute -right-40 -top-56 h-[32rem] w-[32rem] rounded-full bg-gold-500/20 blur-[130px]" />
+        <Snow />
 
         <div className="relative mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
           {/* Closing statement */}
           <div className="flex flex-col gap-8 border-b border-white/10 py-14 md:flex-row md:items-end md:justify-between md:py-20">
             <h2 className="max-w-2xl text-4xl font-semibold leading-[1] tracking-[-0.05em] md:text-6xl">
-              Come as you are.<br />
+              <span className="christmas-hide">Come as you are.</span>
+              <span className="christmas-only">Merry Christmas.</span>
+              <br />
               <span className="text-white/40">There&apos;s a seat for you.</span>
             </h2>
             <div className="flex flex-col gap-3 sm:flex-row">

@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
+import Snow from './Snow';
 
 type PageHeroProps = {
   eyebrow: string;
@@ -41,6 +42,7 @@ export function PageHero({ eyebrow, title, scripture, intro, image, children }: 
       <section data-noreveal className="px-3 md:px-4">
         <div className="relative overflow-hidden rounded-4xl bg-ink">
           <HeroGlow />
+          <Snow />
           <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-14 sm:px-10 md:py-20 lg:grid-cols-2 lg:gap-16 lg:px-14">
             <div>
               {heading}
@@ -66,6 +68,7 @@ export function PageHero({ eyebrow, title, scripture, intro, image, children }: 
         ) : (
           <HeroGlow />
         )}
+        <Snow />
         <div className="relative mx-auto grid w-full max-w-7xl gap-10 px-6 py-12 sm:px-10 md:py-16 lg:grid-cols-12 lg:items-end lg:px-14">
           <div className="lg:col-span-7">{heading}</div>
           <div className="space-y-6 lg:col-span-5">{details}</div>

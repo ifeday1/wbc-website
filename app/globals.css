@@ -2,6 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --brand-50: 238 246 252; /* #EEF6FC */
+  --brand-100: 217 235 247; /* #D9EBF7 */
+  --brand-200: 181 215 239; /* #B5D7EF */
+  --brand-300: 132 188 227; /* #84BCE3 */
+  --brand-400: 79 160 214; /* #4FA0D6 */
+  --brand-500: 47 134 196; /* #2F86C4 */
+  --brand-600: 34 108 166; /* #226CA6 */
+  --brand-700: 29 87 134; /* #1D5786 */
+  --brand-800: 26 58 90; /* #1A3A5A */
+  --brand-900: 18 29 46; /* #121D2E */
+  --brand-950: 10 15 26; /* #0A0F1A */
+  --ink: 11 11 12; /* #0B0B0C */
+}
+
+/* Christmas: berry red, warm gold and evergreen. Ends by date, see christmas.ts */
+:root[data-season='christmas'] {
+  --brand-50: 253 244 238; /* #FDF4EE */
+  --brand-100: 251 228 220; /* #FBE4DC */
+  --brand-200: 243 221 166; /* #F3DDA6 */
+  --brand-300: 232 197 107; /* #E8C56B */
+  --brand-400: 217 164 65; /* #D9A441 */
+  --brand-500: 192 39 45; /* #C0272D */
+  --brand-600: 163 31 38; /* #A31F26 */
+  --brand-700: 134 25 31; /* #86191F */
+  --brand-800: 94 20 25; /* #5E1419 */
+  --brand-900: 58 13 17; /* #3A0D11 */
+  --brand-950: 10 34 25; /* #0A2219 */
+  --ink: 12 46 35; /* #0C2E23 */
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -140,6 +171,66 @@
   transform: none;
 }
 
+/* Christmas season */
+:root:not([data-season='christmas']) :is(.christmas-only, .snow, .fairy-lights),
+:root[data-season='christmas'] .christmas-hide {
+  display: none;
+}
+
+.snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Full-height columns, so translateY(100%) carries a flake exactly the height of the surface */
+.snow span {
+  position: absolute;
+  top: -12px;
+  height: calc(100% + 12px);
+  animation: snowfall linear infinite;
+}
+
+.snow i {
+  display: block;
+  border-radius: 9999px;
+  background: #fff;
+}
+
+@keyframes snowfall {
+  from { transform: translate(0, 0); }
+  50% { transform: translate(18px, 50%); }
+  to { transform: translate(0, 100%); }
+}
+
+.fairy-lights,
+.fairy-lights::after {
+  position: absolute;
+  height: 26px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='26'><path d='M0 2Q60 16 120 2' fill='none' stroke='%23303a35' stroke-width='1.5'/><rect x='13' y='4' width='4' height='4' fill='%23303a35'/><ellipse cx='15' cy='13' rx='4' ry='6' fill='%23C0272D'/><rect x='73' y='7' width='4' height='4' fill='%23303a35'/><ellipse cx='75' cy='16' rx='4' ry='6' fill='%23E8B53A'/></svg>") 0 0 / 120px 26px round no-repeat;
+  background-repeat: round no-repeat;
+}
+
+.fairy-lights {
+  top: 100%;
+  left: 28px;
+  right: 28px;
+  margin-top: -2px;
+}
+
+.fairy-lights::after {
+  content: '';
+  inset: 0;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='26'><rect x='43' y='7' width='4' height='4' fill='%23303a35'/><ellipse cx='45' cy='16' rx='4' ry='6' fill='%231F8A5B'/><rect x='103' y='4' width='4' height='4' fill='%23303a35'/><ellipse cx='105' cy='13' rx='4' ry='6' fill='%233C8FD0'/></svg>");
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  50% { opacity: 0.45; }
+}
+
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -160,6 +251,10 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .snow {
+    display: none;
   }
 
   .reveal-ready [data-reveal] {

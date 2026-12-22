@@ -90,8 +90,9 @@ const Navbar = () => {
             scrolled || navMenu
               ? 'bg-white/85 shadow-float ring-1 ring-black/5 backdrop-blur-xl'
               : 'bg-white shadow-card ring-1 ring-black/5'
-          }`}
+          } relative`}
         >
+          <span className="fairy-lights" aria-hidden="true" />
           <Link href="/" className="flex items-center gap-2.5 rounded-full pr-2" aria-label="Winners Baptist Church home" onClick={() => setNavMenu(false)}>
             <span className="relative h-10 w-10">
               <Image src="/logo.webp" alt="" fill sizes="40px" className="object-contain" priority />

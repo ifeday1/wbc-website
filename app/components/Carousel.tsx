@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import Snow from './Snow';
 
 const slides = [
   { image: '/Slide1.webp', caption: 'Bringing souls to the heart of Christ' },
@@ -46,8 +47,9 @@ const Carousel = () => {
           </div>
         ))}
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
+        <Snow />
 
-        <div className="w-full p-6 sm:p-10 lg:p-14">
+        <div className="relative w-full p-6 sm:p-10 lg:p-14">
           <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <span className="chip">
@@ -55,7 +57,8 @@ const Carousel = () => {
                 Winners Baptist Church · Gbagada
               </span>
               <h1 className="mt-6 text-5xl font-semibold leading-[0.98] tracking-[-0.05em] text-white sm:text-6xl lg:text-[5.5rem]">
-                Welcome home.
+                <span className="christmas-hide">Welcome home.</span>
+                <span className="christmas-only">Joy to the world.</span>
               </h1>
               <p key={slides[current].caption} className="mt-5 max-w-lg text-lg text-white/75 animate-fadeIn md:text-xl">
                 {slides[current].caption}. Join us this Sunday at Miracle Square.
